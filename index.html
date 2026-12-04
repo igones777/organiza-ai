@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organiza Aí – Salário, agenda e mais</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Organiza <span>Aí</span></a>
+    <nav id="menuTopo">
+      <a class="botao sec" href="login.html">Entrar</a>
+      <a class="botao" href="cadastro.html">Criar conta</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Sua vida organizada <span>num lugar só</span></h1>
+    <p>Divida o salário, não esqueça mais nenhum compromisso e acompanhe até o seu intestino. Simples, rápido e grátis.</p>
+    <div class="acoes" id="acoesHero">
+      <a class="botao grande" href="cadastro.html">Começar agora — é grátis</a>
+      <a class="botao sec grande" href="login.html">Já tenho conta</a>
+    </div>
+  </section>
+
+  <section class="recursos">
+    <div class="recurso">
+      <div class="icone">💰</div>
+      <h3>Separador de salário</h3>
+      <p>Digite quanto você ganha e veja na hora quanto vai para contas, lazer e para guardar. Monte do seu jeito.</p>
+    </div>
+    <div class="recurso">
+      <div class="icone">📅</div>
+      <h3>Agenda e lembretes</h3>
+      <p>Anote compromissos com dia e hora. O app avisa com som e notificação quando chegar a hora.</p>
+    </div>
+    <div class="recurso">
+      <div class="icone">💩</div>
+      <h3>Contador de cocô</h3>
+      <p>Um toque para registrar. Veja quantas vezes por dia, a média e o gráfico da semana.</p>
+    </div>
+  </section>
+
+  <footer class="rodape">Organiza Aí · seus dados ficam salvos neste navegador</footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Se já estiver logado, a página inicial mostra "Abrir o app" em vez de entrar/cadastrar
+    const s = Auth.sessao();
+    if (s) {
+      const primeiro = s.nome.split(" ")[0];
+      document.getElementById("menuTopo").innerHTML =
+        '<span class="saudacao">Olá, <b></b></span><a class="botao" href="app.html">Abrir o app</a>';
+      document.querySelector("#menuTopo b").textContent = primeiro;
+      document.getElementById("acoesHero").innerHTML = '<a class="botao grande" href="app.html">Abrir o app</a>';
+    }
+  </script>
+</body>
+</html>

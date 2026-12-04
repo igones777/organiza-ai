@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar – Organiza Aí</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/auth.js"></script>
+  <script>if (Auth.sessao()) location.replace("app.html");</script>
+</head>
+<body>
+  <header class="topo"><a class="marca" href="index.html">Organiza <span>Aí</span></a></header>
+  <main class="centro">
+    <div class="caixa">
+      <h1>Entrar</h1>
+      <p class="sub">Que bom te ver de novo 👋</p>
+
+      <div class="areaGoogle" id="google"></div>
+      <div class="ou">ou com e-mail</div>
+
+      <form id="form" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+        <label for="senha">Senha</label>
+        <div class="senhaCampo">
+          <input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <button type="button" id="verSenha">mostrar</button>
+        </div>
+        <button class="botao cheio" type="submit" style="margin-top:18px">Entrar</button>
+      </form>
+      <div class="msg" id="msg"></div>
+      <p class="troca">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </div>
+  </main>
+
+  <script>
+    const msg = document.getElementById("msg");
+    const mostrar = (texto, tipo) => { msg.textContent = texto; msg.className = "msg " + (tipo || "erro"); };
+    const irParaApp = () => location.replace("app.html");
+
+    Auth.botaoGoogle(document.getElementById("google"), irParaApp, mostrar, "signin_with");
+
+    document.getElementById("verSenha").onclick = (e) => {
+      const s = document.getElementById("senha");
+      s.type = s.type === "password" ? "text" : "password";
+      e.target.textContent = s.type === "password" ? "mostrar" : "esconder";
+    };
+    document.getElementById("form").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await Auth.entrar(document.getElementById("email").value, document.getElementById("senha").value);
+        mostrar("Tudo certo! Entrando…", "ok");
+        setTimeout(irParaApp, 400);
+      } catch (erro) { mostrar(erro.message); }
+    };
+  </script>
+</body>
+</html>

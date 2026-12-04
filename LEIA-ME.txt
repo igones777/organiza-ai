@@ -1,0 +1,93 @@
+ORGANIZA AÍ — como usar
+=======================
+
+COMO ABRIR
+  Dê dois cliques em index.html (página inicial), ou rode o servidor.ps1
+  (botão direito > "Executar com o PowerShell") para abrir em http://localhost:8080.
+
+ORGANIZAÇÃO DOS ARQUIVOS
+  index.html          página inicial (pública)
+  login.html          entrar (Google ou e-mail e senha)
+  cadastro.html       criar conta
+  app.html            o sistema (só abre para quem está logado)
+  css/estilo.css      visual das páginas públicas
+  css/app.css         visual do sistema (tema, menu lateral, cartões, celular)
+  assets/logo.svg     logotipo
+  js/auth.js          login e cadastro (não foi alterado na reformulação)
+  js/app/util.js      ícones, datas, avisos e janelas
+  js/app/dados.js     armazenamento, fotos, cópia de segurança e backup
+  js/app/xlsx.js      gerador de planilha Excel (.xlsx), funciona sem internet
+  js/app/graficos.js  gráficos de barras e de rosca
+  js/app/dashboard.js página inicial do sistema
+  js/app/salario.js   separador de salário, movimentações e exportação
+  js/app/agenda.js    calendário, compromissos e lembretes
+  js/app/coco.js      contador de cocô
+  js/app/galeria.js   galeria de fotos do contador
+  js/app/main.js      menu lateral, troca de páginas e backup
+  Todo o código está comentado em português.
+
+ONDE FICAM OS DADOS
+  • Textos e números: localStorage do navegador, separados por conta.
+  • Fotos: IndexedDB do navegador (feito para arquivos grandes), marcadas
+    com o dono. Uma conta não enxerga as fotos de outra.
+  • Cópia de segurança automática: cada alteração também é gravada no
+    IndexedDB. Se o navegador fechar à força, o app recupera a versão
+    mais recente ao abrir.
+  • O app pede ao navegador armazenamento PERSISTENTE (não é apagado
+    sozinho quando falta espaço).
+  • Menu lateral > Backup: baixa um arquivo com tudo (inclusive fotos)
+    para guardar fora do navegador, e restaura em outro computador.
+  Os dados e contas que já existiam foram convertidos para o formato
+  novo automaticamente, sem perder nada.
+
+  ATENÇÃO: "Limpar dados de navegação" do navegador apaga tudo. Faça
+  backup de vez em quando.
+
+SEGURANÇA — O QUE ESTE PROJETO GARANTE E O QUE NÃO GARANTE
+  Garante:
+    • As fotos e dados nunca são enviados para a internet.
+    • Cada conta só vê os próprios dados dentro do app.
+    • A senha é guardada embaralhada (hash SHA-256 com sal).
+  NÃO garante (limite de um site sem servidor):
+    • Quem tiver acesso a este computador/perfil do navegador consegue,
+      com conhecimento técnico, ler os dados pelas ferramentas do
+      navegador. O login protege a tela, não o disco.
+    • Os dados não sincronizam entre celular e computador.
+
+  PARA TER SEGURANÇA DE VERDADE É PRECISO UM BACKEND. O que implementar:
+    1. Autenticação no servidor (ex.: Firebase Authentication, Supabase
+       Auth) — o servidor confere a senha/token do Google, não o navegador.
+    2. Banco de dados na nuvem (ex.: Firestore ou Postgres do Supabase)
+       com REGRAS DE ACESSO: cada registro tem o id do dono e o servidor
+       só entrega ao próprio dono.
+    3. Armazenamento de arquivos privado para as fotos (ex.: Firebase
+       Storage ou Supabase Storage) com regra "só o dono lê e escreve" e
+       links temporários assinados — nunca links públicos.
+    4. HTTPS (site publicado com certificado), obrigatório para câmera,
+       login do Google e notificações fora do localhost.
+    5. Trocar as funções de js/app/dados.js (ler, gravar, Fotos.*) por
+       chamadas a esse backend — o resto do app continua igual, porque
+       todas as telas usam só essas funções.
+
+CADASTRO COM E-MAIL E SENHA
+  Funciona na hora, sem configurar nada.
+
+ATIVAR O LOGIN COM O GOOGLE (uma vez só, ~5 minutos)
+  1. Entre em https://console.cloud.google.com/ com sua conta Google.
+  2. Crie um projeto (botão no topo: "Selecionar projeto" > "Novo projeto").
+  3. Menu > "APIs e serviços" > "Tela de consentimento OAuth":
+     escolha "Externo", preencha o nome do app e seu e-mail, salve.
+     Em "Usuários de teste", adicione os e-mails que vão poder entrar.
+  4. Menu > "APIs e serviços" > "Credenciais" > "Criar credenciais" > "ID do cliente OAuth":
+       Tipo de aplicativo: Aplicativo da Web
+       Origens JavaScript autorizadas:  http://localhost:8080   e   http://localhost
+  5. Copie o "ID do cliente" (termina com .apps.googleusercontent.com)
+     e cole em js/auth.js, na linha:   googleClientId: "",
+  6. Abra o site pelo servidor (servidor.ps1). Abrindo o arquivo direto,
+     o Google recusa o login.
+
+DICAS
+  • Lembretes tocam com a página aberta (em qualquer tela do app).
+  • No celular, "Tirar foto" abre a câmera; no computador, usa a webcam
+    (ou escolha um arquivo).
+  • Notificações e câmera funcionam melhor pelo servidor (localhost).

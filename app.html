@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060b18">
+  <title>Organiza Aí</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- login: quem não está logado volta para a tela de entrar -->
+  <script src="js/auth.js"></script>
+  <script>Auth.exigirLogin();</script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- ================= MENU LATERAL ================= -->
+  <aside class="menu" id="menu" aria-label="Menu principal">
+    <div class="menuTopo">
+      <a class="marca" href="#dashboard"><img src="assets/logo.svg" alt="" width="34" height="34"><span>Organiza <b>Aí</b></span></a>
+      <button class="icBotao soCelular" id="fecharMenu" aria-label="Fechar menu"><i data-ic="x"></i></button>
+    </div>
+    <nav class="menuLinks" id="menuLinks"></nav>
+    <div class="menuRodape">
+      <button class="menuItem" id="backup" title="Backup dos dados"><i data-ic="banco"></i><span>Backup</span></button>
+      <a class="menuItem" href="index.html" title="Página inicial"><i data-ic="casa"></i><span>Página inicial</span></a>
+      <div class="cartaoUsuario">
+        <div class="avatar"></div>
+        <div class="quem"><b id="uNome"></b><small id="uEmail"></small></div>
+        <button class="icBotao" id="sair" title="Sair" aria-label="Sair da conta"><i data-ic="sair"></i></button>
+      </div>
+    </div>
+  </aside>
+  <div class="menuFundo" id="menuFundo"></div>
+
+  <!-- ================= CONTEÚDO ================= -->
+  <div class="conteudo" id="conteudo">
+    <header class="barraTopo">
+      <button class="icBotao" id="botaoMenu" aria-label="Abrir ou fechar menu" aria-controls="menu"><i data-ic="menu"></i></button>
+      <strong id="tituloTopo"></strong>
+      <span class="dataTopo" id="dataTopo"></span>
+      <a class="avatar pequeno" href="#dashboard" aria-label="Minha conta"></a>
+    </header>
+    <main>
+      <section class="pagina" id="pag-dashboard"></section>
+      <section class="pagina" id="pag-salario"></section>
+      <section class="pagina" id="pag-agenda"></section>
+      <section class="pagina" id="pag-coco"></section>
+      <section class="pagina" id="pag-galeria"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- módulos (a ordem importa: util e dados primeiro, main por último) -->
+  <script src="js/app/util.js"></script>
+  <script src="js/app/dados.js"></script>
+  <script src="js/app/xlsx.js"></script>
+  <script src="js/app/graficos.js"></script>
+  <script src="js/app/dashboard.js"></script>
+  <script src="js/app/salario.js"></script>
+  <script src="js/app/agenda.js"></script>
+  <script src="js/app/coco.js"></script>
+  <script src="js/app/galeria.js"></script>
+  <script src="js/app/main.js"></script>
+</body>
+</html>
