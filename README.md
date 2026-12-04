@@ -2,7 +2,7 @@
 
 Sua vida organizada num lugar só: separador de salário, agenda com lembretes e contador de cocô com galeria de fotos. Tudo funciona direto no navegador.
 
-**▶️ Usar online:** LINK_DO_SITE
+**▶️ Usar online:** https://igones777.github.io/organiza-ai/
 
 ## O que tem
 
